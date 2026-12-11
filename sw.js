@@ -1,5 +1,5 @@
-/* Contrato de Compra e Venda de Máquina — service worker | cache contrato-compra-venda-maquina-v1 */
-const CACHE = 'contrato-compra-venda-maquina-v1';
+/* Contrato de Compra e Venda de Máquina — service worker | cache contrato-compra-venda-maquina-v2 */
+const CACHE = 'contrato-compra-venda-maquina-v2';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './icon-1024.png', './icon-maskable-512.png'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
