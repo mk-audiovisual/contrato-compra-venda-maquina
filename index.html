@@ -1,0 +1,762 @@
+<!-- Sistema desenvolvido por Claudinho Maceió -->
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Contrato de Compra e Venda de Máquina — MA Viana</title>
+<meta name="theme-color" content="#0b1220" />
+<link rel="manifest" href="manifest.json" />
+<link rel="apple-touch-icon" href="icon-192.png" />
+<style>
+  :root{
+    --bg:#f6f7fb; --card:#ffffff; --muted:#6b7280; --ink:#0f172a;
+    --primary:#0b5cff; --gold:#b8860b;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:linear-gradient(180deg,#f5f8ff 0%,var(--bg) 100%);color:var(--ink);padding:32px;-webkit-font-smoothing:antialiased}
+  .app{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:420px 1fr;gap:24px;align-items:start}
+  .panel{background:var(--card);padding:18px;border-radius:12px;box-shadow:0 6px 18px rgba(12,20,40,.06)}
+  h1{font-size:18px;margin:0 0 12px}
+  p.lead{margin:0 0 12px;color:var(--muted);font-size:13px;line-height:1.5}
+  label{display:block;font-size:13px;color:var(--muted);margin-top:10px}
+  input[type=text],input[type=date],textarea,select{width:100%;padding:10px 12px;border-radius:8px;border:1px solid #e6e9ef;font-size:14px;margin-top:6px;background:#fff;color:var(--ink)}
+  textarea{min-height:90px;resize:vertical}
+  .btn{display:inline-block;background:var(--primary);color:#fff;border:none;padding:10px 14px;border-radius:8px;cursor:pointer;font-weight:600;margin-top:12px;font-size:14px}
+  .btn.secondary{background:#fff;color:var(--primary);border:1px solid #d0dbff}
+  .btn.danger{background:#dc2626;color:#fff}
+  .btn.install{background:#0b1220;color:#f5d76e;display:none}
+  .botoes{display:flex;gap:10px;flex-wrap:wrap}
+  .small{font-size:12px;color:var(--muted);line-height:1.5}
+  .preview-area{padding:20px;background:linear-gradient(180deg,#fff,#fbfdff);border-radius:12px;min-height:780px;box-shadow:0 4px 14px rgba(12,20,40,.04);overflow:auto;max-width:100%}
+  #contract{width:210mm;max-width:210mm;min-height:297mm;margin:0 auto;padding:12px 18px;background:#fff;color:#111827;font-size:10px;line-height:1.35;overflow:hidden;overflow-wrap:break-word;box-sizing:border-box}
+  #contract *{max-width:100%;overflow-wrap:break-word;box-sizing:border-box}
+  .contract-header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #eef2ff;padding-bottom:12px;margin-bottom:18px}
+  .contract-logo{max-width:160px;height:48px;object-fit:contain}
+  .contract-title{font-size:13px;font-weight:700;text-transform:uppercase;color:#0b1220;line-height:1.3;text-align:center}
+  .contract-section{margin-bottom:8px}
+  .contract-section h3{margin:0 0 3px;font-size:10px;color:#0b1220;font-weight:600}
+  .contract-section p{margin:0 0 5px;line-height:1.35}
+  .recuo{margin-left:12px}
+  .assinaturas{display:flex;gap:15px;margin-top:8px}
+  .assinaturas>div{flex:1}
+  .linha-assinatura{border-top:1px solid #d1d5db;padding-top:5px;margin-top:36px}
+  .papel{font-size:8px;margin-bottom:4px}
+  .nome-assinatura{font-weight:600;font-size:8px;margin-bottom:2px}
+  .doc-assinatura{font-size:7px;color:var(--muted)}
+  .testemunhas{margin-top:14px;font-size:9px}
+  .testemunhas p{margin:0 0 6px}
+  @media (max-width:980px){
+    body{padding:16px}
+    .app{grid-template-columns:1fr;gap:16px}
+    .panel{padding:14px}
+    #contract{width:100%;max-width:100%;padding:16px}
+    .contract-title{font-size:12px}
+  }
+  @media (max-width:600px){
+    body{padding:12px}
+    .panel{padding:12px}
+    h1{font-size:16px}
+    label{font-size:12px;margin-top:8px}
+    input[type=text],input[type=date],textarea,select{padding:8px 10px;font-size:13px}
+    #contract{padding:12px;font-size:9px}
+  }
+</style>
+<!-- TRAVA DE LOGIN — Central de Uso MK (Supabase) -->
+<style>
+#mk-gate{position:fixed;inset:0;z-index:2147483647;background:#0b1220;color:#e8ecf4;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;display:flex;align-items:center;justify-content:center;padding:20px;box-sizing:border-box}
+#mk-gate *{box-sizing:border-box}
+#mk-gate .mk-box{width:100%;max-width:360px;background:#111a2e;border:1px solid #d4af37;border-radius:16px;padding:24px;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+#mk-gate h1{font-size:20px;margin:0 0 6px;color:#f5d76e}
+#mk-gate p{font-size:14px;color:#aab4c8;margin:0 0 14px;line-height:1.5}
+#mk-gate input{width:100%;padding:12px;border-radius:10px;border:1px solid #33415e;background:#0a0f1e;color:#fff;font-size:16px;margin-bottom:10px}
+#mk-gate button{width:100%;padding:12px;border-radius:10px;border:none;background:#d4af37;color:#111;font-weight:bold;font-size:16px;cursor:pointer}
+#mk-gate button:disabled{opacity:.5;cursor:not-allowed}
+#mk-gate .mk-link{background:none;border:none;color:#7fb3ff;font-size:13px;cursor:pointer;margin-top:12px;padding:6px;width:auto}
+#mk-gate .mk-err{color:#ff8a8a;font-size:13px;min-height:18px;margin:4px 0 8px}
+#mk-gate .mk-ok{color:#7be495;font-size:13px;min-height:18px;margin:4px 0 8px}
+#mk-gate .mk-logo{font-size:40px;margin-bottom:8px}
+#mk-gate .mk-spin{width:34px;height:34px;border:3px solid #33415e;border-top-color:#d4af37;border-radius:50%;margin:14px auto;animation:mkspin 1s linear infinite}
+@keyframes mkspin{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div id="mk-gate" role="dialog" aria-label="Acesso restrito">
+  <div class="mk-box" id="mk-gate-check">
+    <div class="mk-logo">🔒</div>
+    <h1>Verificando acesso...</h1>
+    <div class="mk-spin"></div>
+    <p>Um momento, conferindo com a Central.</p>
+  </div>
+  <div class="mk-box" id="mk-gate-locked" style="display:none">
+    <div class="mk-logo">⛔</div>
+    <h1>Sistema travado</h1>
+    <p>Este sistema foi travado pelo administrador. Fale com o Claudinho para liberar o acesso.</p>
+  </div>
+  <div class="mk-box" id="mk-gate-login" style="display:none">
+    <div class="mk-logo">🔐</div>
+    <h1>Entrar no sistema</h1>
+    <p>Digite seu login e sua senha para continuar.</p>
+    <input id="mk-gate-user" type="text" placeholder="Login" autocomplete="username" autocapitalize="off">
+    <input id="mk-gate-pass" type="password" placeholder="Senha" autocomplete="current-password">
+    <div class="mk-err" id="mk-gate-err"></div>
+    <button id="mk-gate-btn" type="button">Entrar</button>
+    <button class="mk-link" id="mk-gate-forgot-link" type="button">Esqueci a senha</button>
+  </div>
+  <div class="mk-box" id="mk-gate-forgot" style="display:none">
+    <div class="mk-logo">🔑</div>
+    <h1>Esqueci a senha</h1>
+    <p>Digite seu login e uma nova senha. O administrador precisa aprovar na Central.</p>
+    <input id="mk-gate-fuser" type="text" placeholder="Login" autocomplete="username" autocapitalize="off">
+    <input id="mk-gate-fpass" type="password" placeholder="Nova senha" autocomplete="new-password">
+    <div class="mk-err" id="mk-gate-ferr"></div>
+    <div class="mk-ok" id="mk-gate-fok"></div>
+    <button id="mk-gate-fbtn" type="button">Pedir nova senha</button>
+    <button class="mk-link" id="mk-gate-back-link" type="button">Voltar para o login</button>
+  </div>
+</div>
+
+<div class="app">
+  <!-- Painel de edição -->
+  <div class="panel">
+    <h1>Gerador de Contrato</h1>
+    <p class="lead">Edite os campos abaixo e clique em <strong>Gerar PDF</strong>. O documento será gerado com layout pronto para impressão.</p>
+
+    <label for="fldTitulo">Título do contrato</label>
+    <input id="fldTitulo" type="text" value="CONTRATO DE COMPRA E VENDA DE MAQUINA USADA BOBCAT" />
+
+    <label for="logoInput">Logo (opcional)</label>
+    <input id="logoInput" type="file" accept="image/*" />
+
+    <label for="fldDate">Data do contrato</label>
+    <input id="fldDate" type="date" value="" />
+
+    <label for="fldVendedor">Vendedor — nome completo</label>
+    <input id="fldVendedor" type="text" value="" />
+
+    <label for="fldVendedorEstado">Vendedor — estado civil / profissão</label>
+    <input id="fldVendedorEstado" type="text" value="" />
+
+    <label for="fldVendedorDados">Vendedor — RG / CPF / Endereço completo</label>
+    <textarea id="fldVendedorDados"></textarea>
+
+    <label for="fldComprador">Comprador — razão social</label>
+    <input id="fldComprador" type="text" value="" />
+
+    <label for="fldCompradorDados">Comprador — CNPJ / Endereço completo</label>
+    <textarea id="fldCompradorDados"></textarea>
+
+    <label for="fldObjeto">Descrição detalhada do objeto (máquina)</label>
+    <textarea id="fldObjeto"></textarea>
+
+    <label for="fldObjetoTecnico">Descrição técnica completa</label>
+    <textarea id="fldObjetoTecnico"></textarea>
+
+    <label for="fldValor">Valor (R$)</label>
+    <input id="fldValor" type="text" placeholder="R$ 0,00" value="" />
+
+    <label for="fldValorExtenso">Valor por extenso</label>
+    <input id="fldValorExtenso" type="text" value="" />
+
+    <label for="fldDataEntrega">Data de entrega</label>
+    <input id="fldDataEntrega" type="date" value="" />
+
+    <label for="fldBancos">Dados bancários (para pagamento)</label>
+    <textarea id="fldBancos"></textarea>
+
+    <label for="fldMulta">Multa moratória (%)</label>
+    <input id="fldMulta" type="text" value="1" />
+
+    <label for="fldPrazo">Prazo para retirada (dias)</label>
+    <input id="fldPrazo" type="text" value="30" />
+
+    <label for="fldProprietarioOriginal">Nome do proprietário original (se aplicável)</label>
+    <input id="fldProprietarioOriginal" type="text" value="" />
+
+    <label for="fldProcesso">Número do processo judicial (se aplicável)</label>
+    <input id="fldProcesso" type="text" value="" />
+
+    <label for="fldForo">Foro (cidade)</label>
+    <input id="fldForo" type="text" value="Comarca de São Paulo – SP" />
+
+    <label for="fldCompradorAssinatura">Comprador — Nome para assinatura</label>
+    <input id="fldCompradorAssinatura" type="text" value="" />
+
+    <label for="fldCompradorCNPJAssinatura">Comprador — CNPJ para assinatura</label>
+    <input id="fldCompradorCNPJAssinatura" type="text" value="" />
+
+    <label for="fldVendedorAssinatura">Vendedor — Nome para assinatura</label>
+    <input id="fldVendedorAssinatura" type="text" value="" />
+
+    <label for="fldVendedorCPFAssinatura">Vendedor — CPF para assinatura</label>
+    <input id="fldVendedorCPFAssinatura" type="text" value="" />
+
+    <div class="botoes">
+      <button class="btn" id="btnGenerate" type="button">Gerar PDF</button>
+      <button class="btn secondary" id="btnPreview" type="button">Atualizar Pré-via</button>
+      <button class="btn danger" id="btnClear" type="button">Limpar Todos os Campos</button>
+      <button class="btn install" id="btnInstall" type="button">Instalar aplicativo</button>
+    </div>
+
+    <p class="small" style="margin-top:12px">O PDF gerado será em formato A4. Se quiser, edite o texto no painel antes de gerar.</p>
+  </div>
+
+  <!-- Painel de prévia / contrato -->
+  <div class="panel preview-area">
+    <div id="contract" aria-label="Prévia do contrato para gerar PDF">
+      <div class="contract-header">
+        <img id="logoPreview" class="contract-logo" alt="Logo" src="" style="display:none" />
+        <div style="flex:1">
+          <div class="contract-title" id="cTitulo"></div>
+        </div>
+        <div style="width:120px"></div>
+      </div>
+
+      <div class="contract-section">
+        <p>Pelo presente instrumento particular, como vendedor, e assim doravante designado:</p>
+        <p><strong><span id="cVendedor"></span></strong>, <span id="cVendedorDados"></span>, doravante denominado "VENDEDOR".</p>
+        <p>E, de outro lado, na qualidade de comprador, e assim doravante designado:</p>
+        <p><strong><span id="cComprador"></span></strong>, <span id="cCompradorDados"></span>.</p>
+        <p>As partes acima qualificadas acordam em formalizar o presente contrato de venda e compra da <span id="cObjeto"></span> que se regerá pelas cláusulas seguintes:</p>
+      </div>
+
+      <div class="contract-section">
+        <h3>1. DO OBJETO</h3>
+        <p><strong>1.1.</strong> O objeto do presente contrato consiste na venda da máquina <span id="cObjetoTecnico"></span>.</p>
+        <p>O veículo será entregue dia <strong><span id="cDataEntrega"></span></strong>, nas condições que foi vistoriado pelo comprador.</p>
+        <p>O COMPRADOR, pagará o valor a vista em dinheiro no valor de <strong><span class="cValor"></span> (<span class="cValorExtenso"></span>)</strong>.</p>
+      </div>
+
+      <div class="contract-section">
+        <h3>2. DAS RESPONSABILIDADES</h3>
+        <p><strong>2.1.</strong> Fica responsável o VENDEDOR pela entrega do veículo no estado que se encontra, bem como, livre de qualquer ônus fiduciário.</p>
+        <p><strong>2.2.</strong> O COMPRADOR será responsável por providenciar a remoção do veículo no prazo de <strong><span id="cPrazo"></span> (trinta dias)</strong>.</p>
+        <p><strong>2.3.</strong> A partir do recebimento e retirada do veículo por parte do COMPRADOR, no dia <strong><span id="cDataEntrega2"></span></strong>, será de sua exclusiva responsabilidade <strong>CIVIL E CRIMINALMENTE</strong> por qualquer ocorrência futura que possa surgir em decorrente do uso do veículo.</p>
+      </div>
+
+      <div class="contract-section">
+        <h3>3. DO PAGAMENTO</h3>
+        <p><strong>3.1.</strong> O COMPRADOR efetuara o pagamento de <strong><span class="cValor"></span> (<span class="cValorExtenso"></span>)</strong> no ato da ratificação deste instrumento.</p>
+        <p class="recuo">* Dados Bancarios: <span id="cBancos"></span>.</p>
+        <p><strong>3.2.</strong> O não pagamento da parcela, na data de seu respectivo vencimento, ensejará o acréscimo de multa moratória da ordem de <strong><span id="cMulta"></span>% (um por cento)</strong> ao mês, incidente sobre o valor da parcela única de <strong><span class="cValor"></span> (<span class="cValorExtenso"></span>)</strong>.</p>
+      </div>
+
+      <div class="contract-section">
+        <h3>4. PRAZO</h3>
+        <p><strong>4.1.</strong> Este Contrato permanecerá em vigor até a integralização dos pagamentos em aberto descritos do item (3.4), do contrato principal.</p>
+        <p><strong>4.2.</strong> Este contrato permanecerá em vigor até que o COMPRADOR realize a quitação integral da entrada de <strong><span class="cValor"></span> (<span class="cValorExtenso"></span>)</strong>.</p>
+      </div>
+
+      <div class="contract-section">
+        <h3>5. DAS CONDIÇÕES GERAIS</h3>
+        <p><strong>5.1.</strong> As cláusula e condições aqui expressas estenderão ao seu cumprimento fiel em todos os seus termos, cláusulas e condições a seus legítimos herdeiros e sucessores, inclusive a quem responder por evicção.</p>
+        <p><strong>5.2.</strong> Todas as comunicações e notificações entre as partes relativas a este Contrato deverão ser feitas por escrito, nas pessoas e endereços a seguir estabelecidos;</p>
+        <p class="recuo">• <span id="cComprador2"></span>, <span id="cCompradorDados2"></span>.</p>
+        <p class="recuo">• <span id="cVendedor2"></span>, <span id="cVendedorDados2"></span>.</p>
+      </div>
+
+      <div class="contract-section">
+        <h3>6.</h3>
+        <p>O não exercício ou a demora no exercício de algum direito relativo a este Contrato não será tido como renúncia a esse direito pela parte que deu causa, ou como alteração deste Contrato.</p>
+      </div>
+
+      <div class="contract-section">
+        <h3>7.</h3>
+        <p>Este Contrato somente poderá ser modificado mediante acordo por escrito entre as partes.</p>
+      </div>
+
+      <div class="contract-section">
+        <h3>8.</h3>
+        <p>Nenhuma das partes poderá ceder ou de qualquer forma transferir qualquer dos direitos e obrigações aqui previstos sem o consentimento por escrito da outra parte.</p>
+      </div>
+
+      <div class="contract-section">
+        <h3>9. DO FORO</h3>
+        <p><strong>9.1.</strong> As partes elegem o foro da <strong id="cForo"></strong>, para dirimir as controvérsias relativas ao presente Contrato, com exclusão de qualquer outro, por mais privilegiado que seja.</p>
+        <p><strong>9.2.</strong> Por estarem assim justos e contratados, firmam o presente instrumento, em duas vias de igual teor, juntamente com 02 (duas) testemunhas.</p>
+      </div>
+
+      <div class="contract-section">
+        <p>São Paulo, <span id="cDate"></span>.</p>
+      </div>
+
+      <div class="assinaturas">
+        <div>
+          <div class="linha-assinatura">________________________________</div>
+          <div class="papel" style="margin-top:8px">VENDEDOR</div>
+          <div class="nome-assinatura" id="sVendedor"></div>
+          <div class="doc-assinatura">CPF/MF n° <span id="sVendedorCPF"></span></div>
+        </div>
+        <div>
+          <div class="linha-assinatura">__________________________________</div>
+          <div class="papel" style="margin-top:8px;font-weight:600">COMPRADOR</div>
+          <div class="nome-assinatura" id="sComprador"></div>
+          <div class="doc-assinatura">CNPJ nº <span id="sCompradorCNPJ"></span></div>
+        </div>
+      </div>
+
+      <div class="testemunhas">
+        <p><strong>TESTEMUNHAS:</strong></p>
+        <p>Nome: ____________________________________</p>
+        <p>RG: ______________________</p>
+        <p>Nome: _____________________________________</p>
+        <p>RG: ______________________</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Desenvolvido por Claudinho Maceió | Crédito do desenvolvedor registrado no código -->
+<footer id="mk-dev-credit" style="text-align:center;padding:14px 10px 22px;font-size:12px;opacity:.85;color:#6b5a1e">Desenvolvido por <b style="color:#8a6d1f">Claudinho Maceió</b></footer>
+
+<!-- html2pdf (html2canvas + jsPDF) — precisa de internet na primeira vez -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.2/html2pdf.bundle.min.js"></script>
+
+<script>
+/* Contrato de Compra e Venda de Máquina — MA Viana
+   Formulário + prévia ao vivo + geração de PDF (html2pdf).
+   Sem dados persistentes: o documento é gerado na hora. */
+(function(){
+"use strict";
+function $(id){ return document.getElementById(id); }
+var MESES = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+
+function dataLonga(valor, maiuscula){
+  if(!valor) return "";
+  var p = String(valor).split("-");
+  if(p.length !== 3) return "";
+  var dia = parseInt(p[2], 10), mes = parseInt(p[1], 10) - 1, ano = p[0];
+  if(isNaN(dia) || mes < 0 || mes > 11) return "";
+  var texto = dia + " de " + MESES[mes] + " de " + ano;
+  return maiuscula ? texto.toUpperCase() : texto;
+}
+function extrairCNPJ(texto){
+  var m = String(texto || "").match(/CNPJ\s*n[º°]?\s*(\d{2}\.\d{3}\.\d{3}\/\d{4}-\d{2})/i);
+  return m ? m[1] : "";
+}
+/* Endereço para a cláusula 5.2: tenta o trecho a partir de Rua/Av./Avenida */
+function extrairEndereco(texto){
+  var t = String(texto || "");
+  var sede = t.match(/sede na\s+(.+)$/i);
+  if(sede) return sede[1].trim().replace(/\.$/, "");
+  var rua = t.match(/(Rua|Av\.?|Avenida|Estrada|Rodovia)\b[^;]*/i);
+  if(rua) return rua[0].trim().replace(/\.$/, "");
+  return "";
+}
+function porTexto(id, valor){ var el = $(id); if(el) el.textContent = valor || ""; }
+function porClasse(classe, valor){
+  var els = document.querySelectorAll("." + classe);
+  for(var i = 0; i < els.length; i++) els[i].textContent = valor || "";
+}
+function valor(id){ var el = $(id); return el ? el.value : ""; }
+
+function atualizarPrevia(){
+  porTexto("cTitulo", valor("fldTitulo"));
+  porTexto("cDate", dataLonga(valor("fldDate"), false));
+  porTexto("cVendedor", valor("fldVendedor"));
+  porTexto("cVendedor2", valor("fldVendedor"));
+  porTexto("cVendedorDados", valor("fldVendedorDados"));
+  porTexto("cVendedorDados2", extrairEndereco(valor("fldVendedorDados")));
+  porTexto("cComprador", valor("fldComprador"));
+  porTexto("cComprador2", valor("fldComprador"));
+  porTexto("cCompradorDados", valor("fldCompradorDados"));
+  porTexto("cCompradorDados2", extrairEndereco(valor("fldCompradorDados")));
+  porTexto("cObjeto", valor("fldObjeto"));
+  porTexto("cObjetoTecnico", valor("fldObjetoTecnico"));
+  porClasse("cValor", valor("fldValor"));
+  porClasse("cValorExtenso", valor("fldValorExtenso"));
+  porTexto("cDataEntrega", dataLonga(valor("fldDataEntrega"), true));
+  porTexto("cDataEntrega2", dataLonga(valor("fldDataEntrega"), false));
+  porTexto("cBancos", valor("fldBancos"));
+  porTexto("cMulta", valor("fldMulta"));
+  porTexto("cPrazo", valor("fldPrazo"));
+  porTexto("cForo", valor("fldForo"));
+  porTexto("sVendedor", valor("fldVendedorAssinatura") || valor("fldVendedor"));
+  porTexto("sVendedorCPF", valor("fldVendedorCPFAssinatura"));
+  porTexto("sComprador", valor("fldCompradorAssinatura") || valor("fldComprador"));
+  porTexto("sCompradorCNPJ", valor("fldCompradorCNPJAssinatura") || extrairCNPJ(valor("fldCompradorDados")));
+}
+
+/* Atualiza a prévia a cada edição */
+var CAMPOS = ["fldTitulo","fldDate","fldVendedor","fldVendedorEstado","fldVendedorDados",
+  "fldComprador","fldCompradorDados","fldObjeto","fldObjetoTecnico","fldValor","fldValorExtenso",
+  "fldDataEntrega","fldBancos","fldMulta","fldPrazo","fldProprietarioOriginal","fldProcesso",
+  "fldForo","fldCompradorAssinatura","fldCompradorCNPJAssinatura","fldVendedorAssinatura",
+  "fldVendedorCPFAssinatura"];
+CAMPOS.forEach(function(id){
+  var el = $(id);
+  if(el) el.addEventListener("input", atualizarPrevia);
+});
+atualizarPrevia();
+
+/* Logo opcional no cabeçalho do contrato */
+var logoInput = $("logoInput"), logoPreview = $("logoPreview");
+if(logoInput && logoPreview){
+  logoInput.addEventListener("change", function(e){
+    var f = e.target.files && e.target.files[0];
+    if(!f) return;
+    var leitor = new FileReader();
+    leitor.onload = function(ev){
+      logoPreview.src = ev.target.result;
+      logoPreview.style.display = "block";
+    };
+    leitor.readAsDataURL(f);
+  });
+}
+
+/* Gerar PDF A4 a partir da prévia */
+function gerarPDF(){
+  atualizarPrevia();
+  if(typeof window.html2pdf === "undefined"){
+    alert("O gerador de PDF ainda não carregou. Conecte na internet uma vez para ele baixar, depois ele fica guardado no aparelho.");
+    return;
+  }
+  var elemento = $("contract");
+  var opcoes = {
+    margin: [5, 5, 5, 5],
+    filename: "Contrato_Compra_Venda_Maquina_" + (new Date()).toISOString().slice(0, 10) + ".pdf",
+    image: { type: "jpeg", quality: 0.98 },
+    html2canvas: { scale: 2, useCORS: true, logging: false, allowTaint: true, letterRendering: true, width: 794, height: 1123, scrollY: 0, scrollX: 0 },
+    jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
+    pagebreak: { mode: ["avoid-all", "css"] }
+  };
+  elemento.scrollIntoView({ block: "start" });
+  window.scrollTo(0, 0);
+  var btn = $("btnGenerate");
+  btn.disabled = true;
+  var rotulo = btn.textContent;
+  btn.textContent = "Gerando PDF...";
+  function restaurar(){ btn.disabled = false; btn.textContent = rotulo; }
+  window.html2pdf().set(opcoes).from(elemento).save()
+    .then(function(){
+      restaurar();
+      try { if(window.__mkLogUso) window.__mkLogUso("gerou-pdf"); } catch(e){}
+    })
+    .catch(function(err){
+      restaurar();
+      console.error("Erro gerando PDF:", err);
+      alert("Ocorreu um erro ao gerar o PDF. Verifique a conexão e tente novamente.");
+    });
+}
+$("btnGenerate").addEventListener("click", gerarPDF);
+
+$("btnPreview").addEventListener("click", function(){
+  atualizarPrevia();
+  var btn = $("btnPreview");
+  var rotulo = btn.textContent;
+  btn.textContent = "✓ Atualizado!";
+  btn.style.background = "#10b981";
+  btn.style.color = "#fff";
+  setTimeout(function(){
+    btn.textContent = rotulo;
+    btn.style.background = "";
+    btn.style.color = "";
+  }, 1500);
+});
+
+/* Limpar todos os campos */
+$("btnClear").addEventListener("click", function(){
+  if(!confirm("Tem certeza que deseja limpar todos os campos? Esta ação não pode ser desfeita.")) return;
+  CAMPOS.forEach(function(id){ var el = $(id); if(el) el.value = ""; });
+  if(logoInput) logoInput.value = "";
+  if(logoPreview){ logoPreview.src = ""; logoPreview.style.display = "none"; }
+  atualizarPrevia();
+});
+
+/* Botão de instalar (PWA) */
+var promptInstalar = null;
+window.addEventListener("beforeinstallprompt", function(e){
+  e.preventDefault();
+  promptInstalar = e;
+  var btn = $("btnInstall");
+  if(btn) btn.style.display = "inline-block";
+});
+var btnInstall = $("btnInstall");
+if(btnInstall){
+  btnInstall.addEventListener("click", function(){
+    if(!promptInstalar) return;
+    promptInstalar.prompt();
+    promptInstalar.userChoice.then(function(){ promptInstalar = null; btnInstall.style.display = "none"; });
+  });
+}
+
+/* Service worker (offline) */
+if("serviceWorker" in navigator && window.location.protocol !== "file:"){
+  navigator.serviceWorker.register("sw.js").catch(function(){});
+}
+})();
+</script>
+
+<!-- TRAVA DE LOGIN — Central de Uso MK (Supabase) -->
+<script>
+(function(){
+"use strict";
+var APP = "contrato-compra-venda-maquina";
+var SB_URL = "https://pxgseazqbdsiqinrosio.supabase.co";
+var SB_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB4Z3NlYXpxYmRzaXFpbnJvc2lvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5MTMwNzksImV4cCI6MjExMjQ4OTA3OX0.D00byY4-gl_cq_DErYjOj2E335kQTkjDSz4e8VXgTPo";
+var SES_KEY = "mk-sessao-" + APP;
+var TRAVA_KEY = "mk-trava-" + APP;
+var LOGINS_KEY = "mk-logins-" + APP;
+var BLOQ_KEY = "mk-bloq-" + APP;
+var SES_HORAS = 12;
+var MAX_TENT = 5;
+var BLOQ_MIN = 15;
+function $(id){ return document.getElementById(id); }
+function lsGet(k){ try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch(e){ return null; } }
+function lsSet(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+function lsDel(k){ try { localStorage.removeItem(k); } catch(e){} }
+function show(id){ ["mk-gate-check","mk-gate-locked","mk-gate-login","mk-gate-forgot"].forEach(function(x){ var el = $(x); if(el) el.style.display = (x === id) ? "" : "none"; }); }
+function liberar(){ var g = $("mk-gate"); if(g) g.style.display = "none"; }
+function headers(){ return { "apikey": SB_KEY, "Authorization": "Bearer " + SB_KEY, "Content-Type": "application/json" }; }
+function fetchTimeout(url, opts, ms){
+  var c = (typeof AbortController !== "undefined") ? new AbortController() : null;
+  var t = null;
+  if(c){ t = setTimeout(function(){ try { c.abort(); } catch(e){} }, ms || 5000); }
+  var o = opts || {};
+  if(c) o.signal = c.signal;
+  return fetch(url, o).then(function(r){ if(t) clearTimeout(t); return r; }, function(e){ if(t) clearTimeout(t); throw e; });
+}
+function sha256hex(str){
+  if(window.crypto && crypto.subtle && crypto.subtle.digest){
+    return crypto.subtle.digest("SHA-256", new TextEncoder().encode(str)).then(function(buf){
+      return Array.from(new Uint8Array(buf)).map(function(b){ return ("0" + b.toString(16)).slice(-2); }).join("");
+    });
+  }
+  return Promise.reject(new Error("SHA-256 indisponivel"));
+}
+function temSistema(sistemas, codigo){
+  if(!sistemas) return false;
+  return String(sistemas).split(",").map(function(s){ return s.trim(); }).indexOf(codigo) !== -1;
+}
+/* Administrador mestre: login marcado como admin na Central (ou o login
+   do Claudinho) entra em qualquer sistema, mesmo sem estar na lista. */
+function ehAdmin(registro, login){
+  if(!registro) return false;
+  return registro.admin === true || login === "claudinho";
+}
+function sessaoValida(){
+  var s = lsGet(SES_KEY);
+  return !!(s && s.nome && s.exp && Date.now() < s.exp);
+}
+function bloqueioAtivo(){
+  var b = lsGet(BLOQ_KEY);
+  if(b && b.ate && Date.now() < b.ate){ return Math.ceil((b.ate - Date.now()) / 60000); }
+  if(b && b.ate && Date.now() >= b.ate){ lsDel(BLOQ_KEY); }
+  return 0;
+}
+function registrarFalha(){
+  var b = lsGet(BLOQ_KEY) || { n: 0, ate: 0 };
+  b.n = (b.n || 0) + 1;
+  if(b.n >= MAX_TENT){ b.ate = Date.now() + BLOQ_MIN * 60000; b.n = 0; }
+  lsSet(BLOQ_KEY, b);
+  return bloqueioAtivo();
+}
+function validarLogin(registro, login, senhaHash){
+  if(!registro) return false;
+  if(registro.ativo !== true) return false;
+  if(!ehAdmin(registro, login) && !temSistema(registro.sistemas, APP)) return false;
+  return String(registro.senha_hash || "") === String(senhaHash || "");
+}
+/* Busca logins pedindo a coluna admin; se ela ainda não existir no
+   banco, tenta de novo sem ela (nunca trava por causa disso). */
+function buscarLogins(filtro){
+  var base = SB_URL + "/rest/v1/logins?" + filtro + "&select=";
+  return fetchTimeout(base + "login,senha_hash,sistemas,ativo,nome,admin", { headers: headers() }, 5000)
+    .then(function(r){ if(!r.ok) throw new Error("http " + r.status); return r.json(); })
+    .catch(function(){
+      return fetchTimeout(base + "login,senha_hash,sistemas,ativo,nome", { headers: headers() }, 5000)
+        .then(function(r){ if(!r.ok) throw new Error("http " + r.status); return r.json(); });
+    });
+}
+function entrar(){
+  var mins = bloqueioAtivo();
+  var errEl = $("mk-gate-err");
+  if(mins > 0){ errEl.textContent = "Muitas tentativas erradas. Tente novamente em " + mins + " min."; return; }
+  var login = ($("mk-gate-user").value || "").trim().toLowerCase();
+  var senha = $("mk-gate-pass").value || "";
+  if(!login || !senha){ errEl.textContent = "Digite o login e a senha."; return; }
+  var btn = $("mk-gate-btn");
+  btn.disabled = true; btn.textContent = "Entrando...";
+  errEl.textContent = "";
+  sha256hex(login + "|" + senha).then(function(hash){
+    return buscarLogins("login=eq." + encodeURIComponent(login))
+      .then(function(rows){
+        var reg = (rows && rows[0]) || null;
+        if(validarLogin(reg, login, hash)){ return { ok: true, nome: reg.nome }; }
+        return { ok: false };
+      })
+      .catch(function(){
+        var cache = lsGet(LOGINS_KEY) || [];
+        var reg2 = null;
+        for(var i = 0; i < cache.length; i++){ if(cache[i].login === login){ reg2 = cache[i]; break; } }
+        if(reg2 && validarLogin(reg2, login, hash)){ return { ok: true, nome: reg2.nome, offline: true }; }
+        if(!reg2){ throw new Error("sem-conexao"); }
+        return { ok: false };
+      });
+  }).then(function(res){
+    btn.disabled = false; btn.textContent = "Entrar";
+    if(res && res.ok){
+      lsSet(SES_KEY, { login: login, nome: res.nome, exp: Date.now() + SES_HORAS * 3600 * 1000 });
+      liberar();
+    } else {
+      var m = registrarFalha();
+      if(m > 0){ errEl.textContent = "Login ou senha errados. Aparelho bloqueado por " + BLOQ_MIN + " minutos."; }
+      else { errEl.textContent = "Login ou senha errados."; }
+    }
+  }).catch(function(e){
+    btn.disabled = false; btn.textContent = "Entrar";
+    if(e && e.message === "sem-conexao"){ errEl.textContent = "Sem internet. Verifique a conexao e tente novamente."; }
+    else { errEl.textContent = "Nao consegui verificar. Tente novamente."; }
+  });
+}
+function pedirReset(){
+  var login = ($("mk-gate-fuser").value || "").trim().toLowerCase();
+  var nova = $("mk-gate-fpass").value || "";
+  var errEl = $("mk-gate-ferr"), okEl = $("mk-gate-fok");
+  errEl.textContent = ""; okEl.textContent = "";
+  if(!login || !nova){ errEl.textContent = "Digite o login e a nova senha."; return; }
+  if(nova.length < 4){ errEl.textContent = "A nova senha precisa ter ao menos 4 caracteres."; return; }
+  var btn = $("mk-gate-fbtn");
+  btn.disabled = true; btn.textContent = "Enviando...";
+  fetchTimeout(SB_URL + "/rest/v1/logins?login=eq." + encodeURIComponent(login) + "&select=login", { headers: headers() }, 5000)
+    .then(function(r){ if(!r.ok) throw new Error("http " + r.status); return r.json(); })
+    .then(function(rows){
+      if(!rows || !rows.length){ throw new Error("login-nao-encontrado"); }
+      return sha256hex(login + "|" + nova);
+    })
+    .then(function(hash){
+      return fetchTimeout(SB_URL + "/rest/v1/reset_solicitacoes", { method: "POST", headers: headers(), body: JSON.stringify({ login: login, nova_senha_hash: hash, status: "pendente" }) }, 5000);
+    })
+    .then(function(r){ if(!r.ok) throw new Error("http " + r.status); return r; })
+    .then(function(){
+      btn.disabled = false; btn.textContent = "Pedir nova senha";
+      okEl.textContent = "Pedido enviado. O administrador precisa aprovar na Central.";
+    })
+    .catch(function(e){
+      btn.disabled = false; btn.textContent = "Pedir nova senha";
+      if(e && e.message === "login-nao-encontrado"){ errEl.textContent = "Login nao encontrado."; }
+      else { errEl.textContent = "Sem internet ou erro ao enviar. Tente novamente."; }
+    });
+}
+function main(){
+  $("mk-gate-btn").addEventListener("click", entrar);
+  $("mk-gate-user").addEventListener("keydown", function(e){ if(e.key === "Enter"){ $("mk-gate-pass").focus(); } });
+  $("mk-gate-pass").addEventListener("keydown", function(e){ if(e.key === "Enter"){ entrar(); } });
+  $("mk-gate-forgot-link").addEventListener("click", function(){ show("mk-gate-forgot"); });
+  $("mk-gate-back-link").addEventListener("click", function(){ show("mk-gate-login"); });
+  $("mk-gate-fbtn").addEventListener("click", pedirReset);
+  show("mk-gate-check");
+  /* Vigia: a tela de verificação nunca fica parada sem explicação. */
+  var decidido = false;
+  var vigia = setTimeout(function(){
+    if(decidido) return;
+    decidido = true;
+    var c = lsGet(TRAVA_KEY) || {};
+    if(c.travado === true){ show("mk-gate-locked"); }
+    else if(sessaoValida()){ liberar(); }
+    else if(c.temLogin === true){ show("mk-gate-login"); }
+    else { liberar(); }
+  }, 12000);
+  function decidir(fn){
+    if(decidido) return;
+    decidido = true;
+    clearTimeout(vigia);
+    fn();
+  }
+  fetchTimeout(SB_URL + "/rest/v1/sistemas?codigo=eq." + encodeURIComponent(APP) + "&select=travado", { headers: headers() }, 5000)
+    .then(function(r){ if(!r.ok) throw new Error("http " + r.status); return r.json(); })
+    .then(function(rows){ return !!(rows && rows[0] && rows[0].travado === true); })
+    .catch(function(){ return null; })
+    .then(function(travado){
+      var cache = lsGet(TRAVA_KEY) || {};
+      if(travado === null){ travado = cache.travado === true; }
+      if(travado === true){
+        lsSet(TRAVA_KEY, { travado: true, temLogin: cache.temLogin === true, ts: Date.now() });
+        decidir(function(){ show("mk-gate-locked"); });
+        return;
+      }
+      if(sessaoValida()){ decidir(liberar); return; }
+      return buscarLogins("ativo=eq.true")
+        .then(function(rows){
+          var doSistema = (rows || []).filter(function(x){ return temSistema(x.sistemas, APP); });
+          var temLogin = doSistema.length > 0;
+          lsSet(TRAVA_KEY, { travado: false, temLogin: temLogin, ts: Date.now() });
+          if(temLogin){
+            /* Cache offline: logins do sistema + administradores */
+            var cacheLista = (rows || []).filter(function(x){ return temSistema(x.sistemas, APP) || ehAdmin(x, x.login); });
+            lsSet(LOGINS_KEY, cacheLista);
+            decidir(function(){ show("mk-gate-login"); });
+          } else {
+            lsDel(LOGINS_KEY);
+            decidir(liberar);
+          }
+        })
+        .catch(function(){
+          var c2 = lsGet(TRAVA_KEY) || {};
+          decidir(function(){
+            if(c2.temLogin === true){ show("mk-gate-login"); }
+            else { liberar(); }
+          });
+        });
+    })
+    .catch(function(){ decidir(liberar); });
+}
+try { main(); } catch(e){ try { liberar(); } catch(e2){} }
+})();
+</script>
+
+<script>
+/* Rastreador de uso — Contrato de Compra e Venda de Máquina (Supabase) */
+(function(){
+  var SB_URL = "https://pxgseazqbdsiqinrosio.supabase.co";
+  var SB_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB4Z3NlYXpxYmRzaXFpbnJvc2lvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5MTMwNzksImV4cCI6MjExMjQ4OTA3OX0.D00byY4-gl_cq_DErYjOj2E335kQTkjDSz4e8VXgTPo";
+  var APP = "contrato-compra-venda-maquina";
+  var device = null;
+  try {
+    device = localStorage.getItem("mk-device-id");
+    if(!device){ device = "d" + Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem("mk-device-id", device); }
+  } catch(e){ device = "anon"; }
+  function log(event){
+    try {
+      var body = { app: APP, event: event, device: device };
+      try { var s = JSON.parse(localStorage.getItem("mk-sessao-" + APP) || "null"); if(s && s.nome && s.exp && Date.now() < s.exp){ body.usuario = s.nome; } } catch(e){}
+      var hdrs = { "apikey": SB_KEY, "Authorization": "Bearer " + SB_KEY, "Content-Type": "application/json", "Prefer": "return=minimal" };
+      fetch(SB_URL + "/rest/v1/uso_mk", { method: "POST", headers: hdrs, body: JSON.stringify(body) }).then(function(r){
+        if(!r.ok && body.usuario){
+          fetch(SB_URL + "/rest/v1/uso_mk", { method: "POST", headers: hdrs, body: JSON.stringify({ app: APP, event: event, device: device }) }).catch(function(){});
+        }
+      }).catch(function(){});
+    } catch(e){}
+  }
+  window.__mkLogUso = log;
+  if(document.readyState === "complete"){ log("abriu"); }
+  else { window.addEventListener("load", function(){ log("abriu"); }); }
+})();
+</script>
+
+<script>
+/* Proteção do crédito do desenvolvedor — recoloca o rodapé se alguém remover */
+(function(){
+  var NAME = "Claudinho Maceió";
+  function ensureCredit(){
+    var el = document.getElementById("mk-dev-credit");
+    if(!el || el.textContent.indexOf(NAME) === -1){
+      if(el) el.remove();
+      var f = document.createElement("footer");
+      f.id = "mk-dev-credit";
+      f.style.cssText = "text-align:center;padding:14px 10px 22px;font-size:12px;opacity:.85;color:#6b5a1e";
+      f.innerHTML = "Desenvolvido por <b style=\"color:#8a6d1f\">" + NAME + "</b>";
+      document.body.appendChild(f);
+    }
+  }
+  if(document.body){ ensureCredit(); }
+  else { document.addEventListener("DOMContentLoaded", ensureCredit); }
+  if(window.MutationObserver && document.body){
+    new MutationObserver(function(){ ensureCredit(); }).observe(document.body, {childList:true, subtree:true, characterData:true});
+  }
+  setInterval(ensureCredit, 5000);
+})();
+</script>
+</body>
+</html>
